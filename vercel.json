@@ -1,0 +1,42 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/REAL%20ESTATE%20PROPERTY%20MANAGEMENT%20PLATFORM/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/REAL%20ESTATE%20PROPERTY%20MANAGEMENT%20PLATFORM/admin/dashboard.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/REAL%20ESTATE%20PROPERTY%20MANAGEMENT%20PLATFORM/admin/dashboard.html"
+    },
+    {
+      "source": "/owner",
+      "destination": "/REAL%20ESTATE%20PROPERTY%20MANAGEMENT%20PLATFORM/owner/dashboard.html"
+    },
+    {
+      "source": "/owner/",
+      "destination": "/REAL%20ESTATE%20PROPERTY%20MANAGEMENT%20PLATFORM/owner/dashboard.html"
+    },
+    {
+      "source": "/user",
+      "destination": "/REAL%20ESTATE%20PROPERTY%20MANAGEMENT%20PLATFORM/user/dashboard.html"
+    },
+    {
+      "source": "/user/",
+      "destination": "/REAL%20ESTATE%20PROPERTY%20MANAGEMENT%20PLATFORM/user/dashboard.html"
+    },
+    {
+      "source": "/:path((?!api/).*)",
+      "destination": "/REAL%20ESTATE%20PROPERTY%20MANAGEMENT%20PLATFORM/:path*"
+    }
+  ],
+  "functions": {
+    "api/**/*.js": {
+      "includeFiles": "REAL ESTATE PROPERTY MANAGEMENT PLATFORM/data/*.json"
+    }
+  }
+}

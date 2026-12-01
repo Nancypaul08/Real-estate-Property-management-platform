@@ -92,7 +92,7 @@ function createApplication(options = {}) {
   }
 
   const authAttempts = new Map();
-  const server = http.createServer(async (req, res) => {
+  const handler = async (req, res) => {
     setSecurityHeaders(res);
     try {
       const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
@@ -107,10 +107,12 @@ function createApplication(options = {}) {
       });
       if (!error.status) console.error("PropertyPro request failed:", error);
     }
-  });
+  };
+  const server = http.createServer(handler);
 
   return {
     server,
+    handler,
     close() {
       return new Promise((resolve, reject) => {
         const finish = () => {

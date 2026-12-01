@@ -2,10 +2,12 @@
 
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const http = require("node:http");
 const os = require("node:os");
 const path = require("node:path");
 const { after, before, test } = require("node:test");
 const { createApplication } = require("../app");
+const { createVercelHandler } = require("../vercel-adapter");
 
 const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "propertypro-test-"));
 const adminEmail = "admin@propertypro.test";
@@ -205,4 +207,36 @@ test("removing a property preserves related inquiry and booking history", async 
 
   const publicListings = await request("/api/properties");
   assert.ok(!publicListings.payload.properties.some((property) => property.id === createdPropertyId));
+});
+
+test("Vercel handler serves API requests and blocks requests without deployment credentials", async () => {
+  const missingConfig = createVercelHandler({}, {
+    databasePath: ":memory:",
+    webRoot: path.resolve(__dirname, "../.."),
+  });
+  const unavailableServer = http.createServer(missingConfig.handler);
+  await new Promise((resolve) => unavailableServer.listen(0, "127.0.0.1", resolve));
+  const unavailable = await fetch(`http://127.0.0.1:${unavailableServer.address().port}/api/health`);
+  assert.equal(unavailable.status, 503);
+  assert.match((await unavailable.json()).error, /ADMIN_EMAIL, ADMIN_PASSWORD, DEMO_PASSWORD/);
+  await new Promise((resolve) => unavailableServer.close(resolve));
+
+  const configured = createVercelHandler({
+    ADMIN_EMAIL: "vercel-admin@propertypro.test",
+    ADMIN_PASSWORD: "vercel-admin-password",
+    DEMO_PASSWORD: "vercel-demo-password",
+  }, {
+    databasePath: ":memory:",
+    webRoot: path.resolve(__dirname, "../.."),
+  });
+  const server = http.createServer(configured.handler);
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  try {
+    const response = await fetch(`http://127.0.0.1:${server.address().port}/api/health`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { status: "ok" });
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    await configured.close();
+  }
 });

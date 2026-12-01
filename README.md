@@ -37,9 +37,15 @@ The app also runs without its API as a browser-only preview when opened with a s
 
 ## Deployment
 
-Deploy as a Node.js service using `npm start` and Node.js 22.13 or newer. The server uses the platform-provided `PORT` and binds to `0.0.0.0` by default; `HOST` can override the bind address. In production (`NODE_ENV=production`), startup requires `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `DEMO_PASSWORD`, and `DATABASE_PATH`.
+### Vercel
 
-The root `render.yaml` defines a free web service and `/api/health` as the health check. Set the prompted admin and demo secrets in Render before the first deploy. Free Render services have an ephemeral filesystem and can sleep when idle; this configuration stores SQLite under `/tmp`, so accounts and changes may be lost on restart or redeploy. For persistent data, use a paid persistent disk or move to a managed database. SQLite is intended for a single application instance; do not scale the service horizontally with separate local database files.
+The root `vercel.json` maps the repository root to the frontend in `REAL ESTATE PROPERTY MANAGEMENT PLATFORM` and routes `/api/*` to a Node.js function. Vercel uses Node.js 22 or newer for the function, which is required for the built-in `node:sqlite` module. Configure `ADMIN_EMAIL`, `ADMIN_PASSWORD` (12-128 characters), and `DEMO_PASSWORD` in the Vercel project’s Environment Variables, then redeploy. The API returns HTTP 503 until all three are configured.
+
+The Vercel adapter stores SQLite at `/tmp/propertypro.sqlite3`. Vercel’s function filesystem is temporary and isolated per function instance, so SQLite data and login sessions are not shared reliably between instances and may disappear when an instance is recycled. This is suitable only for a low-traffic demonstration; use a managed database for reliable multi-instance operation and durable data.
+
+### Render alternative
+
+The root `render.yaml` defines a free web service using the long-running Node server and `/api/health` as its health check. Free Render instances can sleep when idle and their filesystem is ephemeral, so accounts and changes may be lost on restart or redeploy. For persistent data, use a paid persistent disk or move to a managed database. SQLite is intended for a single application instance.
 
 ## Roles and sample accounts
 
