@@ -39,7 +39,7 @@ The app also runs without its API as a browser-only preview when opened with a s
 
 Deploy as a Node.js service using `npm start` and Node.js 22.13 or newer. The server uses the platform-provided `PORT` and binds to `0.0.0.0` by default; `HOST` can override the bind address. In production (`NODE_ENV=production`), startup requires `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `DEMO_PASSWORD`, and `DATABASE_PATH`.
 
-The root `render.yaml` defines a Starter web service, a 1 GB persistent disk at `/var/data`, and `/api/health` as the health check. Set the prompted admin and demo secrets in Render before the first deploy. SQLite is intended for a single application instance; do not scale the service horizontally with separate local database files.
+The root `render.yaml` defines a free web service and `/api/health` as the health check. Set the prompted admin and demo secrets in Render before the first deploy. Free Render services have an ephemeral filesystem and can sleep when idle; this configuration stores SQLite under `/tmp`, so accounts and changes may be lost on restart or redeploy. For persistent data, use a paid persistent disk or move to a managed database. SQLite is intended for a single application instance; do not scale the service horizontally with separate local database files.
 
 ## Roles and sample accounts
 
