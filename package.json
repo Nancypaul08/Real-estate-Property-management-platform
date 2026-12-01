@@ -1,0 +1,13 @@
+{
+  "name": "propertypro-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PropertyPro real estate management platform",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node \"REAL ESTATE PROPERTY MANAGEMENT PLATFORM/backend/server.js\"",
+    "test": "node --test \"REAL ESTATE PROPERTY MANAGEMENT PLATFORM/backend/test/api.test.js\""
+  }
+}

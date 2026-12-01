@@ -1,3 +1,5 @@
+document.addEventListener("DOMContentLoaded", async () => {
+  await window.PropertyProDemo?.ready;
 const listingPage = document.querySelector("#property-results");
 
 if (listingPage) {
@@ -12,6 +14,7 @@ if (listingPage) {
   const emptyMessage = document.querySelector("#no-results");
   const sortSelect = document.querySelector("#sort-properties");
   const filterInputs = [...document.querySelectorAll("[data-filter]")];
+  if (!locationInput || !typeInput || !minimumInput || !maximumInput || !sidebarMinimum || !sidebarMaximum || !resultCount || !emptyMessage || !sortSelect) return;
 
   function selectedValues(group) {
     return filterInputs
@@ -20,7 +23,7 @@ if (listingPage) {
   }
 
   function applySearch() {
-    const location = locationInput.value.trim().toLocaleLowerCase();
+    const search = locationInput.value.trim().toLocaleLowerCase();
     const type = typeInput.value;
     const minimum = Math.max(Number(minimumInput.value) || 0, Number(sidebarMinimum.value) || 0);
     const maximum = Math.min(Number(maximumInput.value) || Infinity, Number(sidebarMaximum.value) || Infinity);
@@ -31,7 +34,8 @@ if (listingPage) {
 
     cards.forEach((card) => {
       const matches =
-        card.dataset.location.toLocaleLowerCase().includes(location) &&
+        (card.dataset.location.toLocaleLowerCase().includes(search) ||
+          card.textContent.toLocaleLowerCase().includes(search)) &&
         (!type || card.dataset.type === type) &&
         (!types.length || types.includes(card.dataset.type.toLocaleLowerCase())) &&
         (!locations.length || locations.some((city) => card.dataset.location.toLocaleLowerCase().includes(city))) &&
@@ -73,4 +77,7 @@ if (listingPage) {
   locationInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") applySearch();
   });
+  applySearch();
 }
+
+});

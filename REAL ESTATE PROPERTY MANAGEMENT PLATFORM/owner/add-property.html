@@ -21,7 +21,7 @@
           <a href="inquiries.html">Inquiries</a>
           <a href="profile.html">Profile</a>
           <a href="settings.html">Settings</a>
-          <a href="../index.html">Logout</a>
+          <a href="../index.html" data-demo-logout>Logout</a>
         </nav>
       </aside>
 
@@ -45,7 +45,7 @@
               <div class="form-row">
                 <div class="field">
                   <label for="title">Property Title</label>
-                  <input id="title" name="title" type="text" value="Ocean View Villa" required />
+                  <input id="title" name="title" type="text" required />
                 </div>
                 <div class="field">
                   <label for="type">Property Type</label>
@@ -90,27 +90,27 @@
               <div class="form-row">
                 <div class="field" style="grid-column: 1 / -1;">
                   <label for="address">Address</label>
-                  <input id="address" name="address" type="text" value="45 Ocean Crest Avenue" required />
+                  <input id="address" name="address" type="text" required />
                 </div>
               </div>
               <div class="form-row">
                 <div class="field">
                   <label for="city">City</label>
-                  <input id="city" name="city" type="text" value="Malibu" required />
+                  <input id="city" name="city" type="text" required />
                 </div>
                 <div class="field">
                   <label for="state">State</label>
-                  <input id="state" name="state" type="text" value="California" required />
+                  <input id="state" name="state" type="text" required />
                 </div>
               </div>
               <div class="form-row">
                 <div class="field">
                   <label for="pincode">Pincode</label>
-                  <input id="pincode" name="pincode" type="text" value="90265" required />
+                  <input id="pincode" name="pincode" type="text" required />
                 </div>
                 <div class="field">
                   <label for="landmark">Landmark</label>
-                  <input id="landmark" type="text" value="Near Malibu Beach" />
+                  <input id="landmark" type="text" />
                 </div>
               </div>
             </div>
@@ -120,31 +120,31 @@
               <div class="form-row">
                 <div class="field">
                   <label for="price">Price</label>
-                  <input id="price" name="price" type="text" value="$2,800,000" required />
+                  <input id="price" name="price" type="text" required />
                 </div>
                 <div class="field">
                   <label for="area">Area</label>
-                  <input id="area" name="area" type="text" value="3200 sq ft" required />
+                  <input id="area" name="area" type="text" required />
                 </div>
               </div>
               <div class="form-row">
                 <div class="field">
                   <label for="bedrooms">Bedrooms</label>
-                  <input id="bedrooms" name="bedrooms" type="number" value="4" min="0" required />
+                  <input id="bedrooms" name="bedrooms" type="number" min="0" required />
                 </div>
                 <div class="field">
                   <label for="bathrooms">Bathrooms</label>
-                  <input id="bathrooms" name="bathrooms" type="number" value="3" min="0" required />
+                  <input id="bathrooms" name="bathrooms" type="number" min="0" required />
                 </div>
               </div>
               <div class="form-row">
                 <div class="field">
                   <label for="floors">Floors</label>
-                  <input id="floors" type="number" value="2" />
+                  <input id="floors" type="number" />
                 </div>
                 <div class="field">
                   <label for="parking">Parking</label>
-                  <input id="parking" type="number" value="2" />
+                  <input id="parking" type="number" />
                 </div>
               </div>
             </div>
@@ -167,7 +167,9 @@
             <div class="form-section">
               <h4>Property Images</h4>
               <div class="upload-box">
-                <div class="upload-area">Drag & Drop Photos Here</div>
+                <label class="upload-area" for="property-image">Choose a property image</label>
+                <input id="property-image" type="file" accept="image/*" />
+                <img id="property-image-preview" alt="Selected property preview" hidden style="max-width:180px;border-radius:10px;margin-top:12px" />
                 <div class="upload-thumbs">
                   <div class="upload-thumb">Front View</div>
                   <div class="upload-thumb">Living Room</div>
@@ -185,5 +187,7 @@
         </div>
       </main>
     </div>
+    <script src="../js/script.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
   </body>
 </html>

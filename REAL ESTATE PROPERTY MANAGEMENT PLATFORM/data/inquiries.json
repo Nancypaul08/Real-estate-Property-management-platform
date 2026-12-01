@@ -1,0 +1,1 @@
+{ "inquiries": [ { "id": "inquiry-401", "propertyId": "property-301", "propertyTitle": "Vrindavan Garden Residency", "userId": "user-1001", "userEmail": "user@propertypro.demo", "name": "Aarav Sharma", "email": "user@propertypro.demo", "phone": "9876543210", "message": "Can I schedule a visit this weekend?", "submittedAt": "2026-08-15T10:00:00.000Z", "status": "New" } ] }

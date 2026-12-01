@@ -1,0 +1,72 @@
+{
+  "properties": [
+    {
+      "id": "property-301",
+      "title": "Vrindavan Garden Residency",
+      "location": "Mathura, Uttar Pradesh",
+      "city": "Mathura",
+      "state": "Uttar Pradesh",
+      "price": 4500000,
+      "type": "Apartment",
+      "beds": 2,
+      "baths": 2,
+      "description": "Bright two bedroom home close to local markets and transit.",
+      "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80",
+      "vendorId": "vendor-2001",
+      "status": "Approved",
+      "listedAt": "2026-08-12",
+      "createdAt": "2026-08-12T09:00:00.000Z",
+      "area": "2,100 sq ft",
+      "amenities": [
+        "Parking",
+        "Balcony",
+        "Security"
+      ]
+    },
+    {
+      "id": "property-302",
+      "title": "Yamuna View Villa",
+      "location": "Mathura, Uttar Pradesh",
+      "city": "Mathura",
+      "state": "Uttar Pradesh",
+      "price": 8200000,
+      "type": "Villa",
+      "beds": 4,
+      "baths": 3,
+      "description": "Spacious family villa with a landscaped garden and covered parking.",
+      "image": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80",
+      "vendorId": "vendor-2002",
+      "status": "Pending",
+      "listedAt": "2026-08-14",
+      "createdAt": "2026-08-14T09:00:00.000Z",
+      "area": "3,400 sq ft",
+      "amenities": [
+        "Garden",
+        "Parking",
+        "Power backup"
+      ]
+    },
+    {
+      "id": "property-303",
+      "title": "Central Mathura Studio",
+      "location": "Mathura, Uttar Pradesh",
+      "city": "Mathura",
+      "state": "Uttar Pradesh",
+      "price": 1800000,
+      "type": "Apartment",
+      "beds": 1,
+      "baths": 1,
+      "description": "A practical, well maintained studio apartment in a central location.",
+      "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=80",
+      "vendorId": "vendor-2001",
+      "status": "Approved",
+      "listedAt": "2026-08-08",
+      "createdAt": "2026-08-08T09:00:00.000Z",
+      "area": "720 sq ft",
+      "amenities": [
+        "Lift",
+        "Security"
+      ]
+    }
+  ]
+}

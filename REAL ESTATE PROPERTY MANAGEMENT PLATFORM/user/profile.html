@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile | PropertyPro</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar">
+        <a href="dashboard.html" class="brand"><span class="brand-mark">R</span><span class="brand-text">PropertyPro</span></a>
+        <nav class="sidebar-nav" aria-label="User navigation">
+          <a href="dashboard.html">Dashboard</a><a href="../properties.html">Browse Properties</a><a href="profile.html" class="active">My Profile</a><a href="../index.html" data-demo-logout>Logout</a>
+        </nav>
+      </aside>
+      <main class="dashboard-main">
+        <div class="topbar"><h1>My Profile</h1><span class="avatar-badge"></span></div>
+        <section class="panel">
+          <form id="user-profile-form">
+            <div class="field"><label for="profile-name">Full name</label><input id="profile-name" required /></div>
+            <div class="field"><label for="profile-email">Email</label><input id="profile-email" type="email" readonly /></div>
+            <div class="field"><label for="profile-phone">Phone</label><input id="profile-phone" type="tel" maxlength="10" pattern="[0-9]{10}" required /></div>
+            <button class="btn btn-primary" type="submit">Save Profile</button>
+            <p id="profile-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </main>
+    </div>
+    <script src="../js/script.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
+  </body>
+</html>

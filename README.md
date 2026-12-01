@@ -1,83 +1,87 @@
-# 🏠 Real Estate Property Management Platform
+# Real Estate Property Management Platform
 
-A frontend-based web platform designed to make **property discovery and property management** simple, organised, and user-friendly.
+A full-stack property platform for buyers, property owners, and administrators to discover, manage, and review real estate listings.
 
-## 📌 Project Overview
+## Overview
 
-The **Real Estate Property Management Platform** provides separate interfaces for users, property owners, and administrators.
+The platform provides distinct buyer, owner, and administrator workspaces backed by a Node.js API and persistent SQLite database. The API handles authentication, role checks, listings, inquiries, viewings, and saved properties.
 
-The project is a static frontend built with **HTML, CSS, and vanilla JavaScript**. Its sample accounts, listings, dashboards, and form submissions are demo interactions; it does not currently connect to a backend or store user data.
+## Features
 
-## 🎯 Objectives
+- Public property discovery and details
+- Buyer accounts, saved listings, inquiries, and viewing requests
+- Owner listings, status tracking, and inquiry management
+- Admin listing review and booking management
+- Persistent SQLite storage and server-side authorization
+- Responsive dashboard styling with distinct role workspaces
 
-- Provide an easy-to-use property browsing interface
-- Display property information in an organised manner
-- Provide user registration and login interfaces
-- Allow users to submit property inquiries
-- Provide property management interfaces for owners
-- Provide administrative interfaces for managing users and properties
-- Maintain a structured and collaborative development workflow using GitHub
+## Technologies
 
-## 👥 Team Modules
-
-| Module | Team Member | Responsibilities |
-| --- | --- | --- |
-| 👤 User/Public | **Nancy Paul** | Homepage, Login, Registration, Inquiry |
-| 🏠 Property | **Naitik** | Property Listing, Property Details |
-| 👨‍💼 Owner | **Mrityunjay** | Owner Dashboard, Add/Edit/Manage Properties |
-| ⚙️ Admin | **Muskan** | Admin Dashboard, Users, Properties, Bookings |
-
-## 🛠️ Technologies Used
-
-- **HTML5**
-- **CSS3**
-- **Git**
-- **GitHub**
-- **VS Code**
-
-## 📂 Project Structure
-
-```text
-Real-estate-Property-management-platform/
-│
-├── index.html
-├── login.html
-├── register.html
-├── properties.html
-├── property-details.html
-├── inquiry.html
-│
-├── css/
-│   └── style.css
-├── js/
-│   ├── inquiry.js
-│   ├── properties.js
-│   ├── property-details.js
-│   └── register.js
-│
-├── user/
-│   └── dashboard.html
-│
-├── owner/
-│   ├── dashboard.html
-│   ├── add-property.html
-│   ├── edit-property.html
-│   └── my-properties.html
-│
-└── admin/
-    ├── dashboard.html
-    ├── users.html
-    ├── properties.html
-    └── bookings.html
-```
+- HTML, CSS, and vanilla JavaScript
+- Node.js built-in HTTP server and SQLite (`node:sqlite`)
+- Git and GitHub
 
 ## Run locally
 
-Open `REAL ESTATE PROPERTY MANAGEMENT PLATFORM/index.html` in a browser, or serve the project with a local static server such as the VS Code Live Server extension. No package installation or build step is required.
+Requires Node.js 22.13 or newer. From the repository root, start the app:
 
-## Demo behavior
+```sh
+ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='choose-a-unique-password-of-12-chars-or-more' npm start
+```
 
-- Property search, filters, and sorting run in the browser against the sample listings.
-- The property detail page includes a selectable photo gallery.
-- Registration checks the password fields and routes to a role dashboard. Login routes to a selected dashboard.
-- Inquiry and account forms do not transmit or save personal information. A backend is needed for real accounts and submissions.
+Open `http://localhost:3000`. The app creates `REAL ESTATE PROPERTY MANAGEMENT PLATFORM/backend/data/propertypro.sqlite3` and imports the JSON files in `data/` on first launch. Seed buyer and owner accounts use `DEMO_PASSWORD`, which defaults to `demo123` for local development. Set a unique `DEMO_PASSWORD` before exposing the app to anyone else; it is only applied when the database is first seeded. The administrator is created from `ADMIN_EMAIL` and `ADMIN_PASSWORD`; admin accounts cannot be self-registered. `PORT`, `HOST`, and `DATABASE_PATH` can override the default server address and database location.
+
+No third-party packages are required. The generated SQLite database is local and is excluded from Git.
+
+The app also runs without its API as a browser-only preview when opened with a static server. In that mode, changes remain in that browser's localStorage and are not shared; this fallback is for preview only.
+
+## Deployment
+
+Deploy as a Node.js service using `npm start` and Node.js 22.13 or newer. The server uses the platform-provided `PORT` and binds to `0.0.0.0` by default; `HOST` can override the bind address. In production (`NODE_ENV=production`), startup requires `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `DEMO_PASSWORD`, and `DATABASE_PATH`.
+
+The root `render.yaml` defines a Starter web service, a 1 GB persistent disk at `/var/data`, and `/api/health` as the health check. Set the prompted admin and demo secrets in Render before the first deploy. SQLite is intended for a single application instance; do not scale the service horizontally with separate local database files.
+
+## Roles and sample accounts
+
+Buyer and Owner seed accounts use the configured `DEMO_PASSWORD`:
+
+| Role | Email | Dashboard |
+| --- | --- | --- |
+| Buyer | `user@propertypro.demo` | `user/dashboard.html` |
+| Owner | `vendor@propertypro.demo` | `owner/dashboard.html` |
+| Owner | `raj.vendor@propertypro.demo` | `owner/dashboard.html` |
+
+Buyers can browse and save approved listings, send inquiries, and request viewings. Owners can create and manage only their own listings and respond to inquiries for their properties. Admins can review listings and manage bookings and users. New and edited owner listings require admin approval before they appear publicly.
+
+Passwords are hashed with Node's `scrypt`; the browser receives an HttpOnly, SameSite session cookie, while only a digest of the session token is stored in SQLite. Every protected API operation checks the signed-in role and record ownership server-side. Client-side dashboard checks are presentation only.
+
+## API and verification
+
+Core endpoints include:
+
+- `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`
+- `GET /api/bootstrap`
+- `GET/POST /api/properties` and `GET/PATCH/DELETE /api/properties/:id`
+- `POST /api/inquiries` and `PATCH /api/inquiries/:id`
+- `PATCH /api/bookings/:id`
+- `GET/PUT/DELETE /api/favorites/:propertyId`
+- `GET /api/admin/summary`
+
+Run the backend/API tests with:
+
+```sh
+npm test
+```
+
+For a manual check, create buyer and owner accounts, sign in to each workspace, submit an owner listing, approve it as admin, then submit an inquiry/viewing as a buyer. Restart the server to confirm SQLite persistence.
+
+## Team modules
+
+| Module | Team Member | Responsibilities |
+| --- | --- | --- |
+| User/Public | **Nancy Paul** | Homepage, Login, Registration, Inquiry |
+| Property | **Naitik** | Property Listing, Property Details |
+| Owner | **Mrityunjay** | Owner Dashboard, Add/Edit/Manage Properties |
+| Admin | **Muskan** | Admin Dashboard, Users, Properties, Bookings |
+
+Reusable frontend modules: `js/auth.js` handles login feedback, `js/properties.js` handles browsing filters, `js/dashboard.js` provides dashboard summaries, and `js/script.js` owns shared page interactions and API bootstrap.

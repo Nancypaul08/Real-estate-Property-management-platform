@@ -21,7 +21,7 @@
           <a class="active" href="bookings.html">Bookings</a>
           <a href="dashboard.html">Reports</a>
           <a href="dashboard.html">Settings</a>
-          <a href="../index.html">Logout</a>
+          <a href="../index.html" data-demo-logout>Logout</a>
         </nav>
       </aside>
 
@@ -37,22 +37,22 @@
         <div class="metric-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 28px;">
           <div class="metric-card">
             <div class="label">Total Bookings</div>
-            <strong>7,890</strong>
+            <strong>0</strong>
             <span class="trend">+480 this month</span>
           </div>
           <div class="metric-card">
             <div class="label">Pending</div>
-            <strong>216</strong>
+            <strong>0</strong>
             <span class="trend">Needs attention</span>
           </div>
           <div class="metric-card">
             <div class="label">Confirmed</div>
-            <strong>4,210</strong>
+            <strong>0</strong>
             <span class="trend">+132 this week</span>
           </div>
           <div class="metric-card">
             <div class="label">Cancelled</div>
-            <strong>312</strong>
+            <strong>0</strong>
             <span class="trend">Low rate</span>
           </div>
         </div>
@@ -64,58 +64,19 @@
                 <th>Booking ID</th>
                 <th>User</th>
                 <th>Property</th>
-                <th>Owner</th>
+                <th>Property Manager</th>
                 <th>Booking Date</th>
                 <th>Visit Date</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>BKG-1821</td>
-                <td>Emma Johnson</td>
-                <td>Ocean View Villa</td>
-                <td>David Morgan</td>
-                <td>12 Aug 2026</td>
-                <td>15 Aug 2026</td>
-                <td><span class="status-badge status-pending">Pending</span></td>
-                <td><a href="#" class="action-btn">View</a><a href="#" class="action-btn primary">Confirm</a></td>
-              </tr>
-              <tr>
-                <td>BKG-1815</td>
-                <td>Nina Scott</td>
-                <td>Skyline Residence</td>
-                <td>Robert Chan</td>
-                <td>11 Aug 2026</td>
-                <td>14 Aug 2026</td>
-                <td><span class="status-badge status-confirmed">Confirmed</span></td>
-                <td><a href="#" class="action-btn">View</a><a href="#" class="action-btn primary">Complete</a></td>
-              </tr>
-              <tr>
-                <td>BKG-1794</td>
-                <td>Daniel Lee</td>
-                <td>Maple Crest House</td>
-                <td>Elena White</td>
-                <td>08 Aug 2026</td>
-                <td>13 Aug 2026</td>
-                <td><span class="status-badge status-completed">Completed</span></td>
-                <td><a href="#" class="action-btn">View</a><a href="#" class="action-btn primary">Complete</a></td>
-              </tr>
-              <tr>
-                <td>BKG-1765</td>
-                <td>Sarah Green</td>
-                <td>Business Hub Plaza</td>
-                <td>Michael Grant</td>
-                <td>07 Aug 2026</td>
-                <td>09 Aug 2026</td>
-                <td><span class="status-badge status-cancelled">Cancelled</span></td>
-                <td><a href="#" class="action-btn">View</a><a href="#" class="action-btn primary">Confirm</a></td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </div>
       </main>
     </div>
+    <script src="../js/script.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
   </body>
 </html>

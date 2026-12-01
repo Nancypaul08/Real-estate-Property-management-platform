@@ -23,7 +23,8 @@
               <span class="brand-text">PropertyPro</span>
             </a>
             <h2>Create Account</h2>
-            <p>Join thousands of buyers, renters, and property owners.</p>
+            <p>Join thousands of buyers, renters, and property managers.</p>
+            <div class="notice demo-notice" role="note">Create a secure buyer or owner account. Passwords are stored as salted hashes on the server. Administrator accounts are created by the platform administrator.</div>
           </div>
 
           <form class="auth-form" action="login.html">
@@ -34,7 +35,7 @@
               </div>
               <div class="field">
                 <label for="phone">Phone</label>
-                <input id="phone" type="tel" placeholder="+1 234 567 890" required />
+                <input id="phone" name="phone" type="tel" placeholder="10-digit phone number" autocomplete="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required />
               </div>
             </div>
 
@@ -46,16 +47,18 @@
             <div class="form-row">
               <div class="field">
                 <label for="reg-password">Password</label>
-                  <input id="reg-password" type="password" placeholder="Create password" minlength="6" autocomplete="new-password" required />
+                  <input id="reg-password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required />
+                  <button type="button" class="auth-link" data-toggle-password="reg-password" aria-controls="reg-password" aria-pressed="false">Show</button>
               </div>
               <div class="field">
                 <label for="confirm-password">Confirm Password</label>
-                  <input id="confirm-password" type="password" placeholder="Confirm password" minlength="6" autocomplete="new-password" required />
+                  <input id="confirm-password" type="password" placeholder="Confirm password" minlength="8" autocomplete="new-password" required />
+                  <button type="button" class="auth-link" data-toggle-password="confirm-password" aria-controls="confirm-password" aria-pressed="false">Show</button>
               </div>
             </div>
 
             <div class="field">
-              <label for="user-type">User Type</label>
+              <label for="user-type">I am a</label>
               <select id="user-type" required>
                 <option value="user/dashboard.html">Buyer / Tenant</option>
                 <option value="owner/dashboard.html">Property Owner</option>
@@ -68,6 +71,7 @@
             </label>
 
             <button type="submit" class="btn btn-primary">Create Account</button>
+            <p id="register-status" class="notice" role="status" aria-live="polite" hidden></p>
 
             <p style="text-align: center; margin-top: 4px;">
               Already have an account?
@@ -77,6 +81,7 @@
         </div>
       </div>
     </div>
+    <script src="js/script.js" defer></script>
     <script src="js/register.js" defer></script>
   </body>
 </html>

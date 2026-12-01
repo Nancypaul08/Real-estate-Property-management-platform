@@ -21,7 +21,7 @@
           <a href="bookings.html">Bookings</a>
           <a href="dashboard.html">Reports</a>
           <a href="dashboard.html">Settings</a>
-          <a href="../index.html">Logout</a>
+          <a href="../index.html" data-demo-logout>Logout</a>
         </nav>
       </aside>
 
@@ -36,47 +36,47 @@
 
         <div class="metric-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
           <div class="metric-card">
-            <div class="label">Total Users</div>
-            <strong>18.4K</strong>
-            <span class="trend">+12.3% this month</span>
+            <div class="label">Buyer &amp; Owner Accounts</div>
+            <strong>0</strong>
+            <span class="trend">Registered buyer accounts</span>
           </div>
           <div class="metric-card">
-            <div class="label">Total Owners</div>
-            <strong>2,410</strong>
-            <span class="trend">+9.7% this month</span>
+            <div class="label">Owners</div>
+            <strong>0</strong>
+            <span class="trend">Registered owner accounts</span>
           </div>
           <div class="metric-card">
             <div class="label">Total Properties</div>
-            <strong>1,250</strong>
-            <span class="trend">+74 new listings</span>
+            <strong>0</strong>
+            <span class="trend">Across all owner accounts</span>
           </div>
           <div class="metric-card">
-            <div class="label">Active Properties</div>
-            <strong>864</strong>
-            <span class="trend">+38 active today</span>
+            <div class="label">Approved Properties</div>
+            <strong>0</strong>
+            <span class="trend">Approved for buyers</span>
           </div>
         </div>
 
         <div class="metric-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 28px;">
           <div class="metric-card">
-            <div class="label">Pending Properties</div>
-            <strong>126</strong>
-            <span class="trend">Needs review</span>
+            <div class="label">Pending Review</div>
+            <strong>0</strong>
+            <span class="trend">Awaiting moderation</span>
           </div>
           <div class="metric-card">
             <div class="label">Total Bookings</div>
-            <strong>7,890</strong>
-            <span class="trend">+480 this month</span>
+            <strong>0</strong>
+            <span class="trend">All viewing requests</span>
           </div>
           <div class="metric-card">
             <div class="label">Pending Bookings</div>
-            <strong>216</strong>
-            <span class="trend">Awaiting action</span>
+            <strong>0</strong>
+            <span class="trend">Needs a decision</span>
           </div>
           <div class="metric-card">
             <div class="label">Total Inquiries</div>
-            <strong>3,920</strong>
-            <span class="trend">+154 this week</span>
+            <strong>0</strong>
+            <span class="trend">From all property listings</span>
           </div>
         </div>
 
@@ -87,7 +87,7 @@
               <a href="users.html" class="auth-link">View all</a>
             </div>
             <div class="table-wrap">
-              <table class="table">
+              <table class="table" id="admin-recent-users">
                 <thead>
                   <tr>
                     <th>User</th>
@@ -96,26 +96,7 @@
                     <th>Status</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>Emily Carter</td>
-                    <td>User</td>
-                    <td>12 Aug 2026</td>
-                    <td><span class="status-badge status-active">Active</span></td>
-                  </tr>
-                  <tr>
-                    <td>Owen Brooks</td>
-                    <td>Owner</td>
-                    <td>11 Aug 2026</td>
-                    <td><span class="status-badge status-pending">Pending</span></td>
-                  </tr>
-                  <tr>
-                    <td>Nina Scott</td>
-                    <td>User</td>
-                    <td>10 Aug 2026</td>
-                    <td><span class="status-badge status-active">Active</span></td>
-                  </tr>
-                </tbody>
+                <tbody></tbody>
               </table>
             </div>
           </div>
@@ -140,35 +121,16 @@
               <a href="properties.html" class="auth-link">Manage</a>
             </div>
             <div class="table-wrap">
-              <table class="table">
+              <table class="table" id="admin-recent-properties">
                 <thead>
                   <tr>
                     <th>Property</th>
-                    <th>Owner</th>
+                    <th>Property Manager</th>
                     <th>Status</th>
                     <th>Date</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>Ocean View Villa</td>
-                    <td>David Morgan</td>
-                    <td><span class="status-badge status-active">Approved</span></td>
-                    <td>12 Aug 2026</td>
-                  </tr>
-                  <tr>
-                    <td>Harbor Point</td>
-                    <td>Elena White</td>
-                    <td><span class="status-badge status-pending">Pending</span></td>
-                    <td>11 Aug 2026</td>
-                  </tr>
-                  <tr>
-                    <td>Skyline Residence</td>
-                    <td>Robert Chan</td>
-                    <td><span class="status-badge status-rejected">Rejected</span></td>
-                    <td>10 Aug 2026</td>
-                  </tr>
-                </tbody>
+                <tbody></tbody>
               </table>
             </div>
           </div>
@@ -185,7 +147,18 @@
             </div>
           </div>
         </div>
+        <section class="panel" style="margin-bottom: 28px;">
+          <div class="panel-header"><h3>Recent Inquiries</h3><span class="meta">Platform records</span></div>
+          <div class="table-wrap">
+            <table class="table" id="admin-inquiries-table">
+              <thead><tr><th>Date</th><th>Property</th><th>Name</th><th>Email</th><th>Phone</th><th>Message</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
       </main>
     </div>
+    <script src="../js/script.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
   </body>
 </html>

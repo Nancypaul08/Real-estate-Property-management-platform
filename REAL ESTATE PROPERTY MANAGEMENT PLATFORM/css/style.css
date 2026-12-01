@@ -175,6 +175,12 @@ p {
   gap: 12px;
 }
 
+.nav-user-name {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -529,6 +535,7 @@ p {
 .property-cta {
   display: flex;
   gap: 12px;
+  flex-wrap: wrap;
   margin-top: 18px;
 }
 
@@ -731,6 +738,14 @@ p {
 .auth-link {
   color: var(--primary);
   font-weight: 700;
+}
+
+.auth-form button.auth-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
 }
 
 .page-banner {
@@ -1145,11 +1160,35 @@ p {
   border: 1px solid rgba(22, 163, 74, 0.15);
 }
 
+.notice.demo-notice {
+  background: rgba(245, 158, 11, 0.1);
+  color: #92400e;
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
 .dashboard-shell {
   display: grid;
   grid-template-columns: 260px 1fr;
   min-height: 100vh;
   background: #f6f8fb;
+}
+
+.dashboard-shell:has(.sidebar-nav[aria-label^="User"]) {
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --workspace-accent: #0f766e;
+}
+
+.dashboard-shell:has(.sidebar-nav[aria-label^="Owner"]) {
+  --primary: #15803d;
+  --primary-dark: #166534;
+  --workspace-accent: #15803d;
+}
+
+.dashboard-shell:has(.sidebar-nav[aria-label^="Admin"]) {
+  --primary: #6d4aff;
+  --primary-dark: #5636d6;
+  --workspace-accent: #6d4aff;
 }
 
 .dashboard-sidebar {
@@ -1187,6 +1226,10 @@ p {
   color: var(--white);
 }
 
+.sidebar-nav a.active {
+  box-shadow: inset 3px 0 var(--workspace-accent, var(--primary));
+}
+
 .dashboard-main {
   padding: 28px;
 }
@@ -1207,6 +1250,20 @@ p {
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.workspace-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--workspace-accent, var(--primary)) 24%, white);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--workspace-accent, var(--primary)) 9%, white);
+  color: var(--workspace-accent, var(--primary));
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
 .search-box-small {
@@ -1237,6 +1294,7 @@ p {
   border-radius: 18px;
   box-shadow: var(--shadow-soft);
   padding: 22px 18px;
+  border-top: 3px solid color-mix(in srgb, var(--workspace-accent, var(--primary)) 45%, white);
 }
 
 .metric-card .label {
@@ -1590,7 +1648,26 @@ p {
   }
 
   .dashboard-sidebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .dashboard-sidebar .brand {
+    margin-bottom: 0;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sidebar-nav a {
+    padding: 9px 11px;
   }
 
   .hero-inner {
@@ -1649,6 +1726,26 @@ p {
 
   .dashboard-main {
     padding: 18px;
+  }
+
+  .dashboard-sidebar {
+    display: block;
+    padding: 16px;
+  }
+
+  .dashboard-sidebar .brand {
+    margin-bottom: 14px;
+  }
+
+  .sidebar-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: 6px;
+  }
+
+  .sidebar-nav a {
+    padding: 8px 10px;
+    font-size: 0.86rem;
   }
 
   .topbar {

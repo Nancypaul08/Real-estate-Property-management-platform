@@ -21,7 +21,7 @@
           <a href="bookings.html">Bookings</a>
           <a href="dashboard.html">Reports</a>
           <a href="dashboard.html">Settings</a>
-          <a href="../index.html">Logout</a>
+          <a href="../index.html" data-demo-logout>Logout</a>
         </nav>
       </aside>
 
@@ -55,7 +55,7 @@
         </div>
 
         <div class="table-wrap panel">
-          <table class="table">
+          <table class="table" id="admin-users-table">
             <thead>
               <tr>
                 <th>User ID</th>
@@ -69,55 +69,12 @@
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>USR-1042</td>
-                <td><img class="user-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80" alt="User profile" /></td>
-                <td>Emma Johnson</td>
-                <td>emma@example.com</td>
-                <td>+1 415 678 2032</td>
-                <td>User</td>
-                <td>12 Aug 2026</td>
-                <td><span class="status-badge status-active">Active</span></td>
-                <td><a href="#" class="action-btn">View</a><a href="#" class="action-btn primary">Edit</a></td>
-              </tr>
-              <tr>
-                <td>OWN-2078</td>
-                <td><img class="user-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="Owner profile" /></td>
-                <td>David Morgan</td>
-                <td>david@propertypro.com</td>
-                <td>+1 415 678 2022</td>
-                <td>Owner</td>
-                <td>09 Aug 2026</td>
-                <td><span class="status-badge status-active">Active</span></td>
-                <td><a href="#" class="action-btn">View</a><a href="#" class="action-btn primary">Edit</a></td>
-              </tr>
-              <tr>
-                <td>ADM-001</td>
-                <td><img class="user-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&q=80" alt="Admin profile" /></td>
-                <td>Alex Green</td>
-                <td>alex@propertypro.com</td>
-                <td>+1 415 099 4401</td>
-                <td>Admin</td>
-                <td>04 Aug 2026</td>
-                <td><span class="status-badge status-active">Active</span></td>
-                <td><a href="#" class="action-btn">View</a><a href="#" class="action-btn primary">Edit</a></td>
-              </tr>
-              <tr>
-                <td>USR-1098</td>
-                <td><img class="user-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80" alt="User profile" /></td>
-                <td>Sarah Green</td>
-                <td>sarah@example.com</td>
-                <td>+1 415 230 9920</td>
-                <td>User</td>
-                <td>02 Aug 2026</td>
-                <td><span class="status-badge status-suspended">Suspended</span></td>
-                <td><a href="#" class="action-btn">View</a><a href="#" class="action-btn primary">Activate</a></td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </div>
       </main>
     </div>
+    <script src="../js/script.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
   </body>
 </html>

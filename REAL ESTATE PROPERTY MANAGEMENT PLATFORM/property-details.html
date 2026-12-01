@@ -22,8 +22,13 @@
         </nav>
 
         <div class="nav-actions">
-          <a href="login.html" class="btn btn-secondary btn-small">Login</a>
-          <a href="register.html" class="btn btn-primary btn-small">Register</a>
+          <a href="login.html" class="btn btn-secondary btn-small" data-public-auth>Login</a>
+          <a href="register.html" class="btn btn-primary btn-small" data-public-auth>Register</a>
+          <a href="user/dashboard.html" class="btn btn-secondary btn-small" data-role-link="user" hidden>Buyer Dashboard</a>
+          <a href="owner/dashboard.html" class="btn btn-secondary btn-small" data-role-link="owner" hidden>Owner Dashboard</a>
+          <a href="admin/dashboard.html" class="btn btn-secondary btn-small" data-role-link="admin" hidden>Admin Dashboard</a>
+          <a href="index.html" class="btn btn-secondary btn-small" data-demo-logout hidden>Logout</a>
+          <span class="nav-user-name" data-current-user hidden></span>
         </div>
       </div>
     </header>
@@ -136,20 +141,14 @@
             <div>
               <div class="owner-card">
                 <div class="owner-profile">
-                  <img class="owner-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" alt="Owner profile" />
                   <div>
-                    <h3 style="margin-bottom: 4px;">David Morgan</h3>
-                    <span class="status-badge status-active">Verified</span>
+                    <h3 style="margin-bottom: 4px;">Property Manager</h3>
+                    <span class="status-badge status-active">Available to assist</span>
                   </div>
                 </div>
 
-                <div class="contact-list">
-                  <span>📞 +1 (415) 678-2022</span>
-                  <span>✉️ david@propertypro.com</span>
-                </div>
-
                 <div class="btn-group">
-                  <a href="inquiry.html" class="btn btn-primary">Contact Owner</a>
+                  <a href="inquiry.html" class="btn btn-primary">Contact Property Manager</a>
                   <a href="inquiry.html" class="btn btn-secondary">Send Inquiry</a>
                 </div>
               </div>
@@ -169,73 +168,6 @@
             </div>
 
             <div class="related-grid">
-              <article class="card property-card">
-                <div class="image-wrap">
-                  <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="Property 1" />
-                </div>
-                <div class="property-body">
-                  <div class="meta-row">
-                    <span class="badge type-badge">Villa</span>
-                    <span class="price"><small>$</small>2.1M</span>
-                  </div>
-                  <h3 class="property-title">Seaside Reserve</h3>
-                  <div class="location-line">📍 Laguna Beach</div>
-                  <div class="property-cta">
-                    <a href="property-details.html" class="btn btn-primary btn-small">View Details</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="card property-card">
-                <div class="image-wrap">
-                  <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?auto=format&fit=crop&w=900&q=80" alt="Property 2" />
-                </div>
-                <div class="property-body">
-                  <div class="meta-row">
-                    <span class="badge type-badge">Apartment</span>
-                    <span class="price"><small>$</small>870K</span>
-                  </div>
-                  <h3 class="property-title">Waterfront Residences</h3>
-                  <div class="location-line">📍 San Diego</div>
-                  <div class="property-cta">
-                    <a href="property-details.html" class="btn btn-primary btn-small">View Details</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="card property-card">
-                <div class="image-wrap">
-                  <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=900&q=80" alt="Property 3" />
-                </div>
-                <div class="property-body">
-                  <div class="meta-row">
-                    <span class="badge type-badge">Penthouse</span>
-                    <span class="price"><small>$</small>3.2M</span>
-                  </div>
-                  <h3 class="property-title">Skyline Penthouse</h3>
-                  <div class="location-line">📍 Miami</div>
-                  <div class="property-cta">
-                    <a href="property-details.html" class="btn btn-primary btn-small">View Details</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="card property-card">
-                <div class="image-wrap">
-                  <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=80" alt="Property 4" />
-                </div>
-                <div class="property-body">
-                  <div class="meta-row">
-                    <span class="badge type-badge">House</span>
-                    <span class="price"><small>$</small>1.3M</span>
-                  </div>
-                  <h3 class="property-title">Willow Heights</h3>
-                  <div class="location-line">📍 Austin</div>
-                  <div class="property-cta">
-                    <a href="property-details.html" class="btn btn-primary btn-small">View Details</a>
-                  </div>
-                </div>
-              </article>
             </div>
           </div>
         </div>
@@ -250,7 +182,7 @@
               <span class="brand-mark">R</span>
               <span class="brand-text">PropertyPro</span>
             </a>
-            <p style="margin-top: 18px; max-width: 320px;">Premium property marketplace and management platform for modern buyers, owners, and investors.</p>
+            <p style="margin-top: 18px; max-width: 320px;">Premium property marketplace and management platform for modern buyers, property managers, and investors.</p>
           </div>
           <div>
             <h4>Quick Links</h4>
@@ -286,5 +218,6 @@
       </div>
     </footer>
     <script src="js/property-details.js" defer></script>
+    <script src="js/script.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,6 @@
+{
+  "vendors": [
+    { "id": "vendor-2001", "userId": "vendor-2001", "name": "Meera Singh", "email": "vendor@propertypro.demo", "phone": "9876501234", "status": "Verified" },
+    { "id": "vendor-2002", "userId": "vendor-2002", "name": "Raj Malhotra", "email": "raj.vendor@propertypro.demo", "phone": "9876505678", "status": "Verified" }
+  ]
+}

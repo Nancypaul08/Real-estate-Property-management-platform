@@ -21,7 +21,7 @@
           <a href="bookings.html">Bookings</a>
           <a href="dashboard.html">Reports</a>
           <a href="dashboard.html">Settings</a>
-          <a href="../index.html">Logout</a>
+          <a href="../index.html" data-demo-logout>Logout</a>
         </nav>
       </aside>
 
@@ -65,12 +65,12 @@
         </div>
 
         <div class="table-wrap panel">
-          <table class="table">
+          <table class="table" id="admin-properties-table">
             <thead>
               <tr>
                 <th>Property Image</th>
                 <th>Property Title</th>
-                <th>Owner</th>
+                <th>Property Manager</th>
                 <th>Location</th>
                 <th>Price</th>
                 <th>Type</th>
@@ -79,44 +79,12 @@
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=400&q=80" alt="Property" style="width:72px;height:52px;border-radius:10px;object-fit:cover;" /></td>
-                <td>Ocean View Villa</td>
-                <td>David Morgan</td>
-                <td>Malibu, CA</td>
-                <td>$2.8M</td>
-                <td>Villa</td>
-                <td>12 Aug 2026</td>
-                <td><span class="status-badge status-active">Approved</span></td>
-                <td><a href="#" class="action-btn">View</a><a href="#" class="action-btn primary">Approve</a></td>
-              </tr>
-              <tr>
-                <td><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=400&q=80" alt="Property" style="width:72px;height:52px;border-radius:10px;object-fit:cover;" /></td>
-                <td>Skyline Residence</td>
-                <td>Robert Chan</td>
-                <td>New York, NY</td>
-                <td>$980K</td>
-                <td>Apartment</td>
-                <td>11 Aug 2026</td>
-                <td><span class="status-badge status-pending">Pending</span></td>
-                <td><a href="#" class="action-btn">View</a><a href="#" class="action-btn primary">Approve</a></td>
-              </tr>
-              <tr>
-                <td><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=400&q=80" alt="Property" style="width:72px;height:52px;border-radius:10px;object-fit:cover;" /></td>
-                <td>Maple Crest House</td>
-                <td>Elena White</td>
-                <td>Austin, TX</td>
-                <td>$1.6M</td>
-                <td>House</td>
-                <td>09 Aug 2026</td>
-                <td><span class="status-badge status-rejected">Rejected</span></td>
-                <td><a href="#" class="action-btn">View</a><a href="#" class="action-btn primary">Approve</a></td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </div>
       </main>
     </div>
+    <script src="../js/script.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
   </body>
 </html>

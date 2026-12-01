@@ -22,8 +22,13 @@
         </nav>
 
         <div class="nav-actions">
-          <a href="login.html" class="btn btn-secondary btn-small">Login</a>
-          <a href="register.html" class="btn btn-primary btn-small">Register</a>
+          <a href="login.html" class="btn btn-secondary btn-small" data-public-auth>Login</a>
+          <a href="register.html" class="btn btn-primary btn-small" data-public-auth>Register</a>
+          <a href="user/dashboard.html" class="btn btn-secondary btn-small" data-role-link="user" hidden>Buyer Dashboard</a>
+          <a href="owner/dashboard.html" class="btn btn-secondary btn-small" data-role-link="owner" hidden>Owner Dashboard</a>
+          <a href="admin/dashboard.html" class="btn btn-secondary btn-small" data-role-link="admin" hidden>Admin Dashboard</a>
+          <a href="index.html" class="btn btn-secondary btn-small" data-demo-logout hidden>Logout</a>
+          <span class="nav-user-name" data-current-user hidden></span>
         </div>
       </div>
     </header>
@@ -79,7 +84,7 @@
               <div class="form-row">
                 <div class="field">
                   <label for="inq-phone">Phone</label>
-                  <input id="inq-phone" name="phone" type="tel" autocomplete="tel" required />
+                  <input id="inq-phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required />
                 </div>
                 <div class="field">
                   <label for="inq-date">Preferred Visit Date</label>
@@ -109,11 +114,11 @@
 
               <div class="field">
                 <label for="inq-message">Message</label>
-                <textarea id="inq-message" name="message" placeholder="Tell the owner what you would like to know." required></textarea>
+                <textarea id="inq-message" name="message" placeholder="Tell the property manager what you would like to know." required></textarea>
               </div>
 
               <button type="submit" class="btn btn-primary">Submit Inquiry</button>
-              <div class="notice" id="inquiry-status" role="status">This demo form does not send data to a server.</div>
+              <div class="notice" id="inquiry-status" role="status">Sign in with a Buyer account to send an inquiry.</div>
             </form>
           </div>
         </div>
@@ -163,6 +168,7 @@
         </div>
       </div>
     </footer>
+    <script src="js/script.js" defer></script>
     <script src="js/inquiry.js" defer></script>
   </body>
 </html>
